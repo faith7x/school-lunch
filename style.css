@@ -1,0 +1,558 @@
+/* ===== 1. COLOURS (light mode by default) =====
+   CSS variables let us change every colour in one place. */
+:root {
+  --green: #1F6B4A;
+  --green-dark: #17533A;
+  --accent-text: #1F6B4A;   /* green used for text, lighter in dark mode */
+  --bg: #F2F5F3;
+  --card: #FFFFFF;
+  --text: #18201B;
+  --muted: #55625B;
+  --border: #D9E1DC;
+  --soft: #E4F2EA;          /* pale green for highlights */
+  --soft-text: #17533A;
+  --warn-bg: #FFF3D1;
+  --warn-text: #5C4300;
+  --ok-bg: #E1F4E8;
+  --ok-text: #145C36;
+  --danger: #B3261E;
+  --focus: #E0A800;
+  --radius: 16px;
+  --tabbar-h: 64px;
+}
+
+/* Dark mode: only the colours change, the layout stays the same */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent-text: #8FD9B3;
+    --bg: #0F1412;
+    --card: #1A211E;
+    --text: #E7EEEA;
+    --muted: #A2B0A8;
+    --border: #2C3631;
+    --soft: #1D3A2C;
+    --soft-text: #9FDDBC;
+    --warn-bg: #3A3015;
+    --warn-text: #F5DE9B;
+    --ok-bg: #183626;
+    --ok-text: #A6E5C1;
+    --danger: #FF8A80;
+  }
+}
+
+/* ===== 2. BASICS ===== */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  background: var(--bg);
+  color: var(--text);
+}
+
+h2 { font-size: 1.35rem; margin: 8px 0 4px; }
+h3 { font-size: 1.05rem; margin: 0 0 8px; }
+p  { margin: 0 0 8px; }
+
+.muted { color: var(--muted); }
+.small { font-size: 0.875rem; }
+.section-gap { margin-top: 16px; }
+.plain-list { list-style: none; margin: 0; padding: 0; }
+
+/* A clear yellow outline when using the keyboard */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ===== 3. HEADER ===== */
+.app-header {
+  background: var(--green);
+  color: #FFFFFF;
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.header-inner {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 16px;
+}
+.app-header h1 { margin: 0; font-size: 1.5rem; }
+.concept-label {
+  display: inline-block;
+  margin: 4px 0 0;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  font-size: 0.8rem;
+}
+/* "Signed in as ..." row with the Sign out button */
+.user-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-top: 12px;
+  font-size: 0.9rem;
+}
+.signout {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 10px;
+  background: transparent;
+  color: #FFFFFF;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.signout:hover { background: rgba(255, 255, 255, 0.12); }
+
+/* ===== 4. PAGE LAYOUT: one column, max 480px ===== */
+main {
+  max-width: 480px;
+  margin: 0 auto;
+  /* Extra space at the bottom so the fixed tab bar never covers content */
+  padding: 16px 16px calc(var(--tabbar-h) + 24px + env(safe-area-inset-bottom, 0px));
+}
+
+/* ===== 5. CARDS ===== */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+.notice {
+  background: var(--warn-bg);
+  color: var(--warn-text);
+  border-color: transparent;
+}
+.notice-title { font-weight: 700; font-size: 1.1rem; margin: 0; }
+.success {
+  background: var(--ok-bg);
+  color: var(--ok-text);
+  border-color: transparent;
+}
+.success:focus { outline: none; }
+
+/* ===== 6. BUTTONS AND INPUTS (all at least 44px tall) ===== */
+.btn {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn.primary { background: var(--green); border-color: var(--green); color: #FFFFFF; }
+.btn.primary:hover { background: var(--green-dark); }
+.btn.danger { color: var(--danger); border-color: currentColor; background: transparent; }
+.btn.danger-solid { background: #B3261E; border-color: #B3261E; color: #FFFFFF; }
+.btn-stack { display: grid; gap: 8px; margin-top: 12px; }
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.field-label { display: block; font-weight: 600; margin-bottom: 6px; }
+input[type="text"],
+input[type="number"],
+input[type="password"],
+select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 1rem;  /* 16px stops phones zooming in */
+}
+input[aria-invalid="true"] { border-color: var(--danger); }
+.error { color: var(--danger); font-weight: 600; margin: 6px 0 0; }
+
+/* ===== 7. MENU ===== */
+.dish-list { list-style: none; margin: 0; padding: 0; }
+.dish-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+.dish-name { font-weight: 600; }
+.dish-note { color: var(--muted); font-size: 0.875rem; width: 100%; }
+.tag {
+  font-size: 0.72rem;
+  padding: 1px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* ===== 8. ORDER TAB ===== */
+.choice {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 12px 0 16px;
+}
+.choice-btn {
+  min-height: 88px;
+  padding: 14px;
+  text-align: left;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.choice-btn small { display: block; margin-top: 4px; font-weight: 400; font-size: 0.82rem; color: var(--muted); }
+.choice-btn[aria-pressed="true"] { border-color: var(--green); background: var(--soft); }
+
+.qty-list { list-style: none; margin: 0; padding: 0; }
+.qty-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+.qty-row .tag { display: inline-block; margin-top: 2px; }
+.stepper { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.step-btn {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--soft-text);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.qty { min-width: 2ch; text-align: center; font-weight: 700; font-size: 1.1rem; }
+
+/* Confirmation / receipt details */
+.details { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; margin: 8px 0 12px; }
+.details dt { font-weight: 600; }
+.details dd { margin: 0; }
+.details ul { margin: 0; padding-left: 18px; }
+.big-number { font-size: 2rem; font-weight: 800; letter-spacing: 0.05em; line-height: 1.1; margin: 4px 0 8px; }
+.instruction { font-weight: 700; }
+
+/* Pretend scanner */
+.viewfinder {
+  position: relative;
+  width: 100%;
+  max-width: 260px;
+  aspect-ratio: 1;
+  margin: 12px auto;
+  padding: 28px;
+  border-radius: var(--radius);
+  background: #111111;
+  overflow: hidden;
+}
+.scan-line {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 15%;
+  height: 3px;
+  background: #4ADE80;
+  box-shadow: 0 0 12px #4ADE80;
+  animation: scan 2s ease-in-out infinite alternate;
+}
+@keyframes scan { to { top: 85%; } }
+@media (prefers-reduced-motion: reduce) { .scan-line { animation: none; top: 50%; } }
+
+/* Fake QR codes are always dark on white, like real ones */
+.qr svg { display: block; width: 100%; max-width: 200px; margin: 0 auto; border-radius: 8px; }
+.qr-small svg { max-width: 150px; }
+
+/* ===== 9. ORDERS TAB ===== */
+.stat-inline { display: flex; align-items: center; gap: 12px; }
+.order-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
+.order-type { font-weight: 700; }
+.order-no { color: var(--accent-text); font-weight: 700; }
+.status {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+.status.unpaid { background: var(--warn-bg); color: var(--warn-text); }
+.status.paid { background: var(--ok-bg); color: var(--ok-text); }
+.item-lines { margin: 8px 0; padding-left: 18px; }
+.meta { color: var(--muted); font-size: 0.875rem; margin: 0; }
+.confirm-box { margin-top: 12px; }
+
+/* Staff view: one card per year group, opened with a button */
+.year-card { padding: 0; overflow: hidden; }
+.year-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 64px;
+  padding: 12px 16px;
+  border: none;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.year-btn:hover { background: var(--soft); }
+.year-text { flex: 1; display: flex; flex-direction: column; }
+.year-name { font-size: 1.1rem; font-weight: 700; }
+.year-count { color: var(--muted); font-size: 0.875rem; }
+/* Small arrow that turns when the group is open */
+.chevron {
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.15s;
+}
+.year-btn[aria-expanded="true"] .chevron { transform: rotate(-135deg); }
+.year-panel { padding: 0 16px 8px; border-top: 1px solid var(--border); }
+.student-name { margin: 16px 0 4px; color: var(--accent-text); }
+.order-item { padding: 10px 0; border-top: 1px solid var(--border); }
+.student-name + .plain-list .order-item:first-child { border-top: none; }
+
+/* ===== 10. KITCHEN TAB ===== */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.stats .card { margin: 0; }
+.stat { display: flex; flex-direction: column; }
+.stat-number { font-size: 2rem; font-weight: 800; line-height: 1.1; color: var(--accent-text); }
+.stat-label { color: var(--muted); font-size: 0.875rem; }
+
+.bar-row { padding: 8px 0; }
+.bar-label { display: flex; justify-content: space-between; gap: 8px; font-size: 0.95rem; }
+.bar-track { height: 12px; margin-top: 4px; border-radius: 999px; background: var(--soft); overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 999px; background: var(--green); }
+.bar-fill.waste { background: #E39B2F; }
+
+/* ===== 10b. STATS TAB ===== */
+/* One bar split in two: green = digital, orange = paper */
+.split-bar {
+  display: flex;
+  height: 16px;
+  margin: 8px 0;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--soft);
+}
+.split-digital { background: var(--green); }
+.split-printed { background: #E39B2F; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; list-style: none; margin: 0 0 8px; padding: 0; font-size: 0.875rem; }
+.swatch { display: inline-block; width: 12px; height: 12px; margin-right: 6px; border-radius: 3px; vertical-align: -1px; }
+.swatch.digital { background: var(--green); }
+.swatch.printed { background: #E39B2F; }
+
+/* ===== 11. BOTTOM TAB BAR ===== */
+.tab-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--card);
+  border-top: 1px solid var(--border);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  z-index: 10;
+}
+.tab-bar-inner {
+  max-width: 480px;
+  margin: 0 auto;
+  /* One equal column per visible tab (students and staff see 4 each) */
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+}
+.tab-btn {
+  min-height: var(--tabbar-h);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border: none;
+  border-top: 3px solid transparent;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tab-btn svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tab-btn.active { color: var(--accent-text); border-top-color: var(--green); }
+
+/* ===== 12. HOME SCREEN (login portal) =====
+   Phone: picture on top, panel below.
+   Wide screen (800px+): picture on the left, panel on the right. */
+.portal {
+  /* Colour of the side panel. Try #9B2226 for a red panel. */
+  --portal-panel: #1F6B4A;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--portal-panel);
+  color: #FFFFFF;
+}
+
+.portal-photo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 36vh;
+  padding: calc(24px + env(safe-area-inset-top, 0px)) 24px 24px;
+  /* A soft spotlight on a dark background */
+  background: radial-gradient(ellipse at 50% 40%, #3B3A36 0%, #151514 55%, #000000 100%);
+  /* To use your own photo: save it as images/home.jpg, replace the
+     background line above with the line below, and delete the
+     <svg class="portal-art"> in index.html.
+     background: #000 url("images/home.jpg") center / cover no-repeat; */
+}
+.portal-art { width: min(100%, 420px); height: auto; }
+.portal-tagline { margin: 0; font-size: 1rem; font-weight: 600; text-align: center; opacity: 0.9; }
+
+.portal-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 20px calc(20px + env(safe-area-inset-bottom, 0px));
+  text-align: center;
+}
+
+/* Round white logo, like a badge */
+.portal-logo {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+.portal-logo svg { width: 72px; height: 72px; }
+.portal-logo-text { margin: 0; font-size: 1.3rem; font-weight: 800; color: #1F6B4A; }
+.portal-label { margin: 16px 0 28px; }
+
+.portal-buttons,
+.portal-form { width: 100%; max-width: 400px; }
+.portal-buttons { display: grid; gap: 16px; }
+
+/* Big login buttons: coloured icon square on the left, text on the right */
+.portal-btn {
+  display: flex;
+  align-items: stretch;
+  min-height: 76px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  overflow: hidden;
+  font: inherit;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+.portal-btn:hover { filter: brightness(1.06); }
+.portal-btn-icon { width: 76px; flex-shrink: 0; display: grid; place-items: center; }
+.portal-btn-icon svg {
+  width: 36px;
+  height: 36px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.portal-btn-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8px 12px;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.portal-btn-text small { font-size: 0.85rem; font-weight: 400; }
+.portal-btn.student { background: #5F6662; color: #FFFFFF; }
+.portal-btn.student .portal-btn-icon { background: #E4F2EA; color: #1F6B4A; }
+.portal-btn.staff { background: #F2B45A; color: #3A2A00; }
+.portal-btn.staff .portal-btn-icon { background: #E39B2F; color: #3A2A00; }
+
+/* Username form */
+.portal-form {
+  padding: 20px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.2);
+  text-align: left;
+}
+.portal-form h2 { margin: 0 0 12px; }
+.portal-form h2:focus { outline: none; }
+.portal-form .error { color: #FFE08A; }
+.portal-note { margin: 10px 0 0; font-size: 0.85rem; opacity: 0.9; }
+
+/* Password box with a Show/Hide button next to it */
+.password-row { display: flex; gap: 8px; }
+.password-row input { flex: 1; min-width: 0; }
+.password-toggle {
+  min-width: 64px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 10px;
+  background: transparent;
+  color: #FFFFFF;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn.portal-submit { background: #FFFFFF; border-color: #FFFFFF; color: #1F6B4A; }
+.btn.portal-back { background: transparent; border-color: rgba(255, 255, 255, 0.6); color: #FFFFFF; }
+
+.portal-footer { margin: auto 0 0; padding-top: 32px; font-size: 0.8rem; opacity: 0.85; }
+
+@media (min-width: 800px) {
+  .portal { flex-direction: row; }
+  .portal-photo { flex: 1; min-height: auto; }
+  .portal-panel { flex: 0 0 440px; padding-top: 12vh; }
+}
+
+/* "hidden" must always win, even over display:flex above */
+[hidden] { display: none !important; }
